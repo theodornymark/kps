@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="publication" lang="{{ page.lang }}">
+<p class="print-only publication-mark">{{ site.title }}</p>
+<h1>{{ page.title | escape }}</h1>
+{% include meta.html post=page %}
+<p class="screen-only"><a href="{{ page.url | append: 'artikel.pdf' | relative_url }}" download>{% if page.lang == 'en' %}Download article (PDF){% else %}Download artikel (PDF){% endif %}</a></p>
+<div class="article-text">{{ content }}</div>
+</article>
+<p class="screen-only"><a href="{{ '/arkiv/' | relative_url }}">{% if page.lang == 'en' %}Back to the archive{% else %}Tilbage til arkivet{% endif %}</a></p>

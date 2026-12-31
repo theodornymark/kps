@@ -1,0 +1,13 @@
+---
+layout: default
+title: Arkiv / Archive
+permalink: /arkiv/
+---
+<h1>Tekster og undersøgelser</h1>
+<p><a href="{{ '/kompendium/' | relative_url }}">Download hele arkivet (PDF)</a> · <a href="{{ '/downloads/kps-artikler.zip' | relative_url }}" download>Alle individuelle PDF'er (ZIP)</a></p>
+{% assign danish = site.posts | where: 'lang', 'da' %}
+<h2>Dansk</h2>
+{% include list.html posts=danish %}
+{% assign english = site.posts | where: 'lang', 'en' %}
+<h2 lang="en">English</h2>
+{% include list.html posts=english %}

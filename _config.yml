@@ -1,0 +1,29 @@
+title: Københavns Psykogeografiske Sammenslutning
+title_en: Copenhagen Psychogeographical Association
+description: Uafhængigt arkiv for psykogeografiske undersøgelser af København.
+lang: da
+url: ""
+baseurl: ""
+timezone: Europe/Copenhagen
+encoding: utf-8
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /tekster/:year/:month/:day/:slug/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: da
+      placeholder: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - ARTIKEL-SKABELON.md
+  - scripts
+  - requirements.txt
+  - vendor
+  - _ci.yml

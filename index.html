@@ -1,0 +1,24 @@
+---
+layout: default
+home: true
+lang: da
+---
+<header class="masthead">
+<img class="logo" src="{{ '/assets/images/kps-logo.webp' | relative_url }}" alt="Københavns Psykogeografiske Sammenslutnings logo">
+<h1>Københavns Psykogeografiske Sammenslutning</h1>
+<p><i>Copenhagen Psychogeographical Association</i></p>
+</header>
+<hr>
+<nav aria-label="Indhold">
+<ul class="navigation">
+<li><a href="{{ '/om/' | relative_url }}">Om sammenslutningen / About</a></li>
+<li><a href="{{ '/arkiv/' | relative_url }}">Tekster og undersøgelser / Texts and investigations</a></li>
+<li><a href="{{ '/kompendium/' | relative_url }}">Kompendium / Collected publications (PDF)</a></li>
+<li><a href="{{ '/en/' | relative_url }}" lang="en">English</a></li>
+</ul>
+</nav>
+<hr>
+<h2>Seneste tilføjelser</h2>
+{% assign recent = site.posts | slice: 0, 10 %}
+{% include list.html posts=recent %}
+<p><a href="{{ '/arkiv/' | relative_url }}">Se alle tekster</a></p>

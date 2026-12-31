@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'da' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} — {% endif %}{{ site.title | escape }}</title>
+<link rel="alternate" type="application/rss+xml" title="KPS" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% if site.url != '' %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+</head>
+<body class="{{ page.body_class | default: '' }}">
+{% unless page.home %}
+<header class="screen-only site-header">
+<a href="{{ '/' | relative_url }}">{{ site.title }}</a><br>
+<a href="{{ '/arkiv/' | relative_url }}">Arkiv / Archive</a> · <a href="{{ '/en/' | relative_url }}">English</a> · <a href="{{ '/om/' | relative_url }}">Om / About</a>
+<hr>
+</header>
+{% endunless %}
+<main>{{ content }}</main>
+<footer class="screen-only site-footer">
+<hr>
+<a href="{{ '/' | relative_url }}">KPS</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/kompendium/' | relative_url }}">PDF / Kompendium</a>
+</footer>
+</body>
+</html>

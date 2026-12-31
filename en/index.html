@@ -1,0 +1,12 @@
+---
+layout: default
+title: English
+lang: en
+permalink: /en/
+---
+<h1>Copenhagen Psychogeographical Association</h1>
+<p><a href="{{ '/om/' | relative_url }}#english">About the association</a> · <a href="{{ '/arkiv/' | relative_url }}">Complete archive</a> · <a href="{{ '/downloads/kps-kompendium.pdf' | relative_url }}" download>Collected publications (PDF)</a></p>
+<h2>English publications</h2>
+{% assign english = site.posts | where: 'lang', 'en' %}
+{% include list.html posts=english %}
+<p><a href="{{ '/' | relative_url }}" lang="da">Dansk</a></p>

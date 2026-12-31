@@ -1,0 +1,25 @@
+---
+layout: default
+title: Kompendium / Collected publications
+permalink: /kompendium/
+body_class: compendium
+---
+<section class="cover">
+<img class="compendium-logo" src="{{ '/assets/images/kps-logo.webp' | relative_url }}" alt="KPS">
+<h1>Københavns Psykogeografiske Sammenslutning</h1>
+<h2>Samlede publikationer / Collected publications</h2>
+<p>Arkivets indhold pr. {{ site.time | date: "%d.%m.%Y" }}</p>
+<p class="screen-only"><a href="{{ '/downloads/kps-kompendium.pdf' | relative_url }}" download>Download samlet PDF</a> · <a href="{{ '/downloads/kps-artikler.zip' | relative_url }}" download>Individuelle PDF'er (ZIP)</a></p>
+{% assign chronological = site.posts | reverse %}
+<h2>Indhold / Contents</h2>
+{% if chronological.size == 0 %}<p>Ingen publikationer / No publications.</p>{% endif %}
+<ol>{% for post in chronological %}<li><a href="#publication-{{ forloop.index }}">{{ post.title | escape }}</a> ({{ post.lang | upcase }}, {{ post.date | date: "%d.%m.%Y" }}){% if post.placeholder %} [eksempel/sample]{% endif %}</li>{% endfor %}</ol>
+</section>
+{% for post in chronological %}
+<article class="collected-article publication" id="publication-{{ forloop.index }}" lang="{{ post.lang }}">
+<p class="print-only publication-mark">{{ site.title }}</p>
+<h1>{{ post.title | escape }}</h1>
+{% include meta.html post=post %}
+<div class="article-text">{{ post.content }}</div>
+</article>
+{% endfor %}

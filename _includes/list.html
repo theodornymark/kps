@@ -1,0 +1,10 @@
+{% assign items = include.posts %}
+{% if items.size == 0 %}
+<p>{% if page.lang == 'en' %}No publications yet.{% else %}Ingen publikationer endnu.{% endif %}</p>
+{% else %}
+<ul class="archive-list">
+{% for post in items %}
+<li><span class="date">{{ post.date | date: "%d.%m.%Y" }}</span> — <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% if post.placeholder %} <em>[{% if post.lang == 'en' %}sample{% else %}eksempel{% endif %}]</em>{% endif %} <span class="small">({{ post.lang | upcase }} · <a href="{{ post.url | append: 'artikel.pdf' | relative_url }}">PDF</a>)</span></li>
+{% endfor %}
+</ul>
+{% endif %}

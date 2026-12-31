@@ -1,0 +1,2 @@
+<p class="article-meta">{% if include.post.number %}Nr. {{ include.post.number | escape }} · {% endif %}{{ include.post.date | date: "%d.%m.%Y" }}{% if include.post.author %} · {{ include.post.author | escape }}{% endif %} · {{ include.post.lang | upcase }}</p>
+{% if include.post.placeholder %}<p class="placeholder"><strong>{% if include.post.lang == 'en' %}SAMPLE — placeholder, not an official publication.{% else %}EKSEMPEL — pladsholder, ikke en officiel publikation.{% endif %}</strong></p>{% endif %}
