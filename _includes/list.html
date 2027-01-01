@@ -1,10 +1,72 @@
 {% assign items = include.posts %}
+
 {% if items.size == 0 %}
-<p>{% if page.lang == 'en' %}No publications yet.{% else %}Ingen publikationer endnu.{% endif %}</p>
+
+  <p>
+    {% if page.lang == 'en' %}
+      No publications yet.
+    {% else %}
+      Ingen publikationer endnu.
+    {% endif %}
+  </p>
+
 {% else %}
+
 <ul class="archive-list">
-{% for post in items %}
-<li><span class="date">{{ post.date | date: "%d.%m.%Y" }}</span> — <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% if post.placeholder %} <em>[{% if post.lang == 'en' %}sample{% else %}eksempel{% endif %}]</em>{% endif %} <span class="small">({{ post.lang | upcase }} · <a href="{{ post.url | append: 'artikel.pdf' | relative_url }}">PDF</a>)</span></li>
-{% endfor %}
+
+  {% for post in items %}
+
+    {% assign pdfs = post.original_pdf | join: '|' | split: '|' %}
+    {% assign article_body = post.content | strip %}
+
+    <li>
+
+      <span class="date">
+        {{ post.date | date: "%d.%m.%Y" }}
+      </span>
+
+      —
+
+      <a href="{{ post.url | relative_url }}">
+        {{ post.title | escape }}
+      </a>
+
+      {% if post.placeholder %}
+        <em>
+          [{% if post.lang == 'en' %}sample{% else %}eksempel{% endif %}]
+        </em>
+      {% endif %}
+
+      <span class="small">
+
+        ({{ post.lang | upcase }}
+
+        {% if pdfs.size > 0 %}
+
+          {% for pdf in pdfs %}
+
+            · <a href="{{ pdf | relative_url | escape }}">
+              PDF{% if pdfs.size > 1 %} {{ forloop.index }}{% endif %}
+            </a>
+
+          {% endfor %}
+
+        {% elsif article_body != empty %}
+
+          · <a href="{{ post.url | append: 'artikel.pdf' | relative_url }}">
+            PDF
+          </a>
+
+        {% endif %}
+
+        )
+
+      </span>
+
+    </li>
+
+  {% endfor %}
+
 </ul>
+
 {% endif %}
