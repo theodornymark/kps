@@ -8,7 +8,19 @@ permalink: /pdf-manifest.json
   "compendium": {{ '/kompendium/' | relative_url | jsonify }},
   "posts": [
     {% for post in site.posts %}
-    {"url": {{ post.url | relative_url | jsonify }}, "pdf": {{ post.url | append: 'artikel.pdf' | relative_url | jsonify }}, "title": {{ post.title | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {% assign pdfs = post.original_pdf | join: '|' | split: '|' %}
+      {% assign article_body = post.content | strip %}
+      {
+        "url": {{ post.url | relative_url | jsonify }},
+        "title": {{ post.title | jsonify }},
+        "pdf": {{ post.url | append: 'artikel.pdf' | relative_url | jsonify }},
+        "generate": {% if pdfs.size == 0 and article_body != empty %}true{% else %}false{% endif %},
+        "originals": [
+          {% for pdf in pdfs %}
+            {{ pdf | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }
