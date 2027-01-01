@@ -69,11 +69,23 @@ content:
         label: Forside
         type: file
         path: index.html
-
       - name: om
-        label: Om sammenslutningen
+        label: Om KPS
         type: file
-        path: om.html
+        path: _data/om.yml
+        fields:
+          - name: heading_da
+            label: Dansk overskrift
+            type: string
+          - name: body_da
+            label: Dansk tekst
+            type: rich-text
+          - name: heading_en
+            label: Engelsk overskrift
+            type: string
+          - name: body_en
+            label: Engelsk tekst
+            type: rich-text
 
       - name: arkiv
         label: Tekster og undersøgelser
