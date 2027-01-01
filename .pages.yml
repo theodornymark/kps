@@ -4,6 +4,21 @@ media:
   output: /assets/images
 
 content:
+  - name: navigation
+    label: Indholdsfortegnelse
+    type: file
+    path: _data/navigation.yml
+    list: true
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: url
+        label: Link
+        type: string
+        required: true
+
   - name: artikler
     label: Artikler
     type: collection
@@ -51,7 +66,7 @@ content:
     type: group
     items:
       - name: forside
-        label: Forside og indholdsfortegnelse
+        label: Forside
         type: file
         path: index.html
 
