@@ -38,12 +38,15 @@ content:
         label: Titel
         type: string
         required: true
+
       - name: author
         label: Forfatter
         type: string
+
       - name: number
         label: Publikationsnummer
         type: string
+
       - name: lang
         label: Sprog
         type: select
@@ -54,20 +57,25 @@ content:
               label: Dansk
             - value: en
               label: English
+
       - name: layout
         type: string
         default: post
         hidden: true
+
       - name: placeholder
         label: Eksempelartikel
         type: boolean
         default: false
+
       - name: original_pdf
-        label: Original PDF (valgfri)
+        label: PDF-publikationer (valgfri)
         type: file
         options:
           media: documents
           extensions: [pdf]
+          multiple: true
+
       - name: body
         label: Artikeltekst eller introduktion
         type: rich-text
@@ -93,12 +101,15 @@ content:
           - name: heading_da
             label: Dansk overskrift
             type: string
+
           - name: body_da
             label: Dansk tekst
             type: rich-text
+
           - name: heading_en
             label: Engelsk overskrift
             type: string
+
           - name: body_en
             label: Engelsk tekst
             type: rich-text
