@@ -62,8 +62,14 @@ content:
         label: Eksempelartikel
         type: boolean
         default: false
+      - name: original_pdf
+        label: Original PDF (valgfri)
+        type: file
+        options:
+          media: documents
+          extensions: [pdf]
       - name: body
-        label: Artikeltekst
+        label: Artikeltekst eller introduktion
         type: rich-text
         options:
           preserve:
@@ -78,6 +84,7 @@ content:
         label: Forside
         type: file
         path: index.html
+
       - name: om
         label: Om KPS
         type: file
