@@ -1,7 +1,16 @@
-
 media:
-  input: assets/images
-  output: /assets/images
+  - name: images
+    label: Billeder
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+
+  - name: documents
+    label: PDF-publikationer
+    input: assets/pdfs
+    output: /assets/pdfs
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: navigation
