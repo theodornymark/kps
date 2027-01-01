@@ -12,3 +12,4 @@ original_pdf:
   - /assets/pdfs/gammel-kongevej-3-maaneder-original-layout.pdf
   - /assets/pdfs/gammel-kongevej-english-final.pdf
 ---
+![](/assets/images/oneway_gl.k_reduced.png)
