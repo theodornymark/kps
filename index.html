@@ -10,12 +10,12 @@ lang: da
 </header>
 <hr>
 <nav aria-label="Indhold">
-<ul class="navigation">
-<li><a href="{{ '/om/' | relative_url }}">Om sammenslutningen / About</a></li>
-<li><a href="{{ '/arkiv/' | relative_url }}">Tekster og undersøgelser / Texts and investigations</a></li>
-<li><a href="{{ '/kompendium/' | relative_url }}">Kompendium / Collected publications (PDF)</a></li>
-<li><a href="{{ '/en/' | relative_url }}" lang="en">English</a></li>
-</ul>
+  <ul class="navigation">
+    {% for item in site.data.navigation %}
+      <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
 </nav>
 <hr>
 <h2>Seneste tilføjelser</h2>
