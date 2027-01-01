@@ -1,11 +1,62 @@
 ---
 layout: default
 ---
+
 <article class="publication" lang="{{ page.lang }}">
-<p class="print-only publication-mark">{{ site.title }}</p>
-<h1>{{ page.title | escape }}</h1>
-{% include meta.html post=page %}
-<p class="screen-only"><a href="{{ page.url | append: 'artikel.pdf' | relative_url }}" download>{% if page.lang == 'en' %}Download article (PDF){% else %}Download artikel (PDF){% endif %}</a></p>
-<div class="article-text">{{ content }}</div>
+
+  <p class="print-only publication-mark">{{ site.title }}</p>
+
+  <h1>{{ page.title | escape }}</h1>
+
+  {% include meta.html post=page %}
+
+  <div class="article-text">
+    {{ content }}
+  </div>
+
+  {% assign pdfs = page.original_pdf | join: '|' | split: '|' %}
+  {% assign article_body = content | strip %}
+
+  {% if pdfs.size > 0 %}
+
+    <div class="screen-only">
+
+      <h2>PDF-publikationer / PDF publications</h2>
+
+      <ul>
+        {% for pdf in pdfs %}
+          <li>
+            <a href="{{ pdf | relative_url | escape }}" download>
+              {{ pdf | split: '/' | last | escape }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+
+    </div>
+
+  {% elsif article_body != empty %}
+
+    <p class="screen-only">
+      <a href="{{ page.url | append: 'artikel.pdf' | relative_url }}" download>
+        {% if page.lang == 'en' %}
+          Download article (PDF)
+        {% else %}
+          Download artikel (PDF)
+        {% endif %}
+      </a>
+    </p>
+
+  {% endif %}
+
 </article>
-<p class="screen-only"><a href="{{ '/arkiv/' | relative_url }}">{% if page.lang == 'en' %}Back to the archive{% else %}Tilbage til arkivet{% endif %}</a></p>
+
+<p class="screen-only">
+  <a href="{{ '/arkiv/' | relative_url }}">
+    {% if page.lang == 'en' %}
+      Back to the archive
+    {% else %}
+      Tilbage til arkivet
+    {% endif %}
+  </a>
+</p>
